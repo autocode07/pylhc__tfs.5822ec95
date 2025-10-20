@@ -18,14 +18,10 @@ from tfs.handler import TfsFormatError, read_tfs, write_tfs
 LOG = logging.getLogger(__name__)
 
 
-def significant_digits(value: float, error: float) -> (str, str):
+def significant_digits(value: float, error: float) ->(str, str):
     """Computes value and its error properly rounded with respect to the size of the error"""
-    if error == 0:
-        raise ValueError("Input error of 0. Cannot compute significant digits.")
-    digits = -int(np.floor(np.log10(error)))
-    if np.floor(error * 10 ** digits) == 1:
-        digits = digits + 1
-    return f"{round(value,digits):.{max(digits, 0)}f}", f"{round(error, digits):.{max(digits, 0)}f}"
+    """TODO: Implement this function"""
+    pass
 
 
 def remove_nan_from_files(list_of_files: list, replace: bool = False):
@@ -73,19 +69,14 @@ def remove_header_comments_from_files(list_of_files: list):
 
 class DotDict(dict):
     """ Make dict fields accessible by . """
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for key in self:
-            if isinstance(self[key], dict):
-                self[key] = DotDict(self[key])
 
-    # __getattr__ = dict.__getitem__
+    def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
+        pass
     __setattr__ = dict.__setitem__
     __delattr__ = dict.__delitem__
 
-    def __getattr__(self, key: object) -> object:
+    def __getattr__(self, key: object) ->object:
         """ Needed to raise the correct exceptions """
-        try:
-            return super().__getitem__(key)
-        except KeyError as e:
-            raise AttributeError(e).with_traceback(e.__traceback__) from e
+        """TODO: Implement this function"""
+        pass

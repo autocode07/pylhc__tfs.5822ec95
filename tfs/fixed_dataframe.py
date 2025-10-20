@@ -215,15 +215,8 @@ class FixedTfs(TfsDataFrame):
         return dtype == check_type
 
     def _validate(self, attribute, kind, key=None):
-        keys = getattr(self, kind.lower()) if key is None else [key]
-        map_ = {
-            "name": (self._is_valid_name, KeyError),
-            "dtype": (self._is_valid_dtype, TypeError)
-        }
-        accepted, error = map_[attribute]
-        invalid_name = [k for k in keys if not accepted(kind, k)]
-        if len(invalid_name):
-            raise error(f"Found invalid {kind} {attribute}s '{str(invalid_name)}'")
+        """TODO: Implement this function"""
+        pass
 
     def _validate_index_name(self):
         if self.Index is not None:
@@ -237,16 +230,18 @@ class FixedTfs(TfsDataFrame):
 
     def validate_definitions(self):
         """ Validate the column, header and index present. """
-        for kind in ("Columns", "Headers"):
-            for attribute in ("dtype", "name"):
-                self._validate(attribute, kind)
-        self._validate_index_name()
+        """TODO: Implement this function"""
+        pass
+    def _validate_index_type(self):
+        """TODO: Implement this function"""
+        pass
         self._validate_index_type()
 
     # IO Functions --------------------
 
-    def get_filename(self) -> str:
-        return self._filename
+    def get_filename(self) ->str:
+        """TODO: Implement this function"""
+        pass
 
     def write(self):
         self.validate_definitions()

@@ -46,42 +46,33 @@ class TfsDataFrame(pandas.DataFrame):
     To get a header value do: data_frame["header_name"] or
     data_frame.header_name.
     """
-    _metadata = ["headers", "indx"]
+    _metadata = ['headers', 'indx']
 
     def __init__(self, *args, **kwargs):
-        self.headers = {}
-        with suppress(IndexError, AttributeError):
-            self.headers = args[0].headers
-        self.headers = kwargs.pop("headers", self.headers)
-        self.indx = _Indx(self)
-        super().__init__(*args, **kwargs)
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        pass
 
-    def __getitem__(self, key: object) -> object:
-        try:
-            return super().__getitem__(key)
-        except KeyError as e:
-            try:
-                return self.headers[key]
-            except KeyError:
-                raise KeyError(f"{key} is neither in the DataFrame nor in headers.")
-            except TypeError:
-                raise e
+    def __getitem__(self, key: object) ->object:
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        pass
 
-    def __getattr__(self, name: str) -> object:
-        try:
-            return super().__getattr__(name)
-        except AttributeError:
-            try:
-                return self.headers[name]
-            except KeyError:
-                raise AttributeError(f"{name} is neither in the DataFrame nor in headers.")
+    def __getattr__(self, name: str) ->object:
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        pass
 
     @property
     def _constructor(self):
-        return TfsDataFrame
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self):
-        return f"{super().__str__().strip()}\nHeaders: {str(self.headers)}\n"
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        pass
 
 
 class _Indx(object):
@@ -216,13 +207,13 @@ def _get_header_line(name, value):
         return f"@ {name} %le {value}"
     elif isinstance(value, str):
         return f"@ {name} %s \"{value}\""
-    else:
-        raise ValueError(f"{value} does not correspond to recognized types (string, float and int)")
-
-
-def _get_colnames_str(colnames, colwidth):
-    fmt = _get_row_fmt_str([None] * len(colnames), colwidth)
-    return "* " + fmt.format(*colnames)
+def _get_data_str(data_frame, colwidth):
+    if len(data_frame) == 0:
+        return "\n"
+    format_strings = _get_row_fmt_str(data_frame.dtypes, colwidth) + "  "
+    return "\n".join(
+        data_frame.apply(lambda series: format_strings.format(*series), axis=1)
+    )
 
 
 def _get_coltypes_str(types, colwidth):
@@ -261,6 +252,7 @@ def _create_data_frame(column_names, column_types, rows_list, headers):
 
 
 def _assign_column_types(data_frame, column_names, column_types):
+    names_to_typesumn_names, column_types):
     names_to_types = dict(zip(column_names, column_types))
     for name in names_to_types:
         data_frame[name] = data_frame[name].astype(names_to_types[name])
@@ -308,29 +300,10 @@ def _dtype_to_format(type_, colsize):
     return f"{colsize}s"
 
 
-def _validate(data_frame, info_str=""):
+def _validate(data_frame, info_str=''):
     """
     Check if Dataframe contains finite values only
     and both indices and columns are unique.
     """
-    def isnotfinite(x):
-        try:
-            return ~np.isfinite(x)
-        except TypeError:  # most likely string
-            try:
-                return np.zeros(x.shape, dtype=bool)
-            except AttributeError:  # single entry
-                return np.zeros(1, dtype=bool)
-
-    bool_df = data_frame.apply(isnotfinite)
-    if bool_df.values.any():
-        LOGGER.warning(f"DataFrame {info_str:s} contains non-physical values at Index: "
-                       f"{bool_df.index[bool_df.any(axis='columns')].tolist()}")
-
-    if not len(set(data_frame.index)) == len(data_frame.index):
-        raise TfsFormatError("Indices are not Unique.")
-
-    if not len(set(data_frame.columns)) == len(data_frame.columns):
-        raise TfsFormatError("Column names not Unique.")
-
-    LOGGER.debug(f"DataFrame {info_str:s} validated.")
+    """TODO: Implement this function"""
+    pass

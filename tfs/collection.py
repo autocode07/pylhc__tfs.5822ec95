@@ -19,26 +19,10 @@ class _MetaTfsCollection(type):
     Tfs(...) and replaces it for a property getter and setter. Check
     TfsCollection docs.
     """
+
     def __new__(mcs, cls_name, bases, dct):
-        new_dict = dict(dct)
-        new_dict["_two_plane_names"] = []
-        for name in dct:
-            value = dct[name]
-            try:
-                args = value.args
-                kwargs = value.kwargs
-            except AttributeError:
-                continue
-            new_props = _define_property(args, kwargs)
-            try:
-                prop_x, prop_y = new_props
-                new_dict.pop(name)
-                new_dict["_two_plane_names"].append(name)
-                new_dict[name + "_x"] = prop_x
-                new_dict[name + "_y"] = prop_y
-            except TypeError:
-                new_dict[name] = new_props
-        return super().__new__(mcs, cls_name, bases, new_dict)
+        """TODO: Implement this function"""
+        pass
 
 
 class TfsCollection(metaclass=_MetaTfsCollection):
@@ -238,8 +222,9 @@ def _getter(self, *args, **kwargs):
 def _setter(self, value, *args, **kwargs):
     try:
         filename, data_frame = self.write_to(value, *args, **kwargs)
-        self._write_tfs(filename, data_frame)
-    except NotImplementedError:
+    def y_setter_funct(self, tfs_data):
+        """TODO: Implement this function"""
+        pass
         filename = self.get_filename(*args, **kwargs)
         self._write_tfs(filename, value)
 
