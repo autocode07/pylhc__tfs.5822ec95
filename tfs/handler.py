@@ -49,12 +49,15 @@ class TfsDataFrame(pandas.DataFrame):
     _metadata = ["headers", "indx"]
 
     def __init__(self, *args, **kwargs):
-        self.headers = {}
-        with suppress(IndexError, AttributeError):
-            self.headers = args[0].headers
-        self.headers = kwargs.pop("headers", self.headers)
-        self.indx = _Indx(self)
+        """TODO: Implement this function"""
+        # Extract headers from kwargs before passing to parent
+        self.headers = kwargs.pop('headers', {})
+    
+        # Call parent DataFrame constructor
         super().__init__(*args, **kwargs)
+    
+        # Initialize the indx helper for element name indexing
+        self.indx = _Indx(self)
 
     def __getitem__(self, key: object) -> object:
         try:
