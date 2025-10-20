@@ -231,9 +231,8 @@ class FixedTfs(TfsDataFrame):
                 raise KeyError("Invalid index in DataFrame.")
 
     def _validate_index_type(self):
-        if self.Index is not None and len(self.index) > 0:
-            if not isinstance(self.index[0], self.Index.dtype):
-                raise TypeError("Invalid index type in DataFrame.")
+        """TODO: Implement this function"""
+        pass
 
     def validate_definitions(self):
         """ Validate the column, header and index present. """

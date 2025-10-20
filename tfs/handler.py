@@ -271,13 +271,8 @@ def _compute_types(str_list):
 
 
 def _parse_header(str_list):
-    type_idx = next((idx for idx, part in enumerate(str_list) if part.startswith("%")), None)
-    if type_idx is None:
-        raise TfsFormatError("No data type found in header: '{}'".format(" ".join(str_list)))
-
-    name = " ".join(str_list[0:type_idx])
-    value_str = " ".join(str_list[(type_idx+1):])
-    return name, _id_to_type(str_list[type_idx])(value_str.strip('"'))
+    """TODO: Implement this function"""
+    pass
 
 
 def _id_to_type(type_str):
@@ -308,29 +303,23 @@ def _dtype_to_format(type_, colsize):
     return f"{colsize}s"
 
 
-def _validate(data_frame, info_str=""):
+def _validate(data_frame, info_str=''):
     """
     Check if Dataframe contains finite values only
     and both indices and columns are unique.
     """
-    def isnotfinite(x):
-        try:
-            return ~np.isfinite(x)
-        except TypeError:  # most likely string
-            try:
-                return np.zeros(x.shape, dtype=bool)
-            except AttributeError:  # single entry
-                return np.zeros(1, dtype=bool)
-
-    bool_df = data_frame.apply(isnotfinite)
-    if bool_df.values.any():
-        LOGGER.warning(f"DataFrame {info_str:s} contains non-physical values at Index: "
-                       f"{bool_df.index[bool_df.any(axis='columns')].tolist()}")
-
-    if not len(set(data_frame.index)) == len(data_frame.index):
-        raise TfsFormatError("Indices are not Unique.")
-
-    if not len(set(data_frame.columns)) == len(data_frame.columns):
-        raise TfsFormatError("Column names not Unique.")
-
-    LOGGER.debug(f"DataFrame {info_str:s} validated.")
+    # Check for duplicate column names
+    if data_frame.columns.duplicated().any():
+        duplicate_cols = data_frame.columns[data_frame.columns.duplicated()].tolist()
+        raise TfsFormatError(f"Duplicate column names found {info_str}: {duplicate_cols}")
+    
+    # Check for duplicate index values
+    if data_frame.index.duplicated().any():
+        duplicate_indices = data_frame.index[data_frame.index.duplicated()].tolist()
+        raise TfsFormatError(f"Duplicate index values found {info_str}: {duplicate_indices}")
+    
+    # Check for non-finite values in numeric columns
+    for column in data_frame.columns:
+        if np.issubdtype(data_frame[column].dtype, np.number):
+            if not np.isfinite(data_frame[column]).all():
+                raise TfsFormatError(f"Non-finite values found in column '{column}' {info_str}")

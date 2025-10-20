@@ -223,7 +223,8 @@ def _define_property_two_planes(args, kwargs):
         return _getter(self, *args, **y_kwargs)
 
     def y_setter_funct(self, tfs_data):
-        return _setter(self, tfs_data, *args, **y_kwargs)
+        """TODO: Implement this function"""
+        pass
 
     property_x = property(fget=x_getter_funct, fset=x_setter_funct)
     property_y = property(fget=y_getter_funct, fset=y_setter_funct)
@@ -274,3 +275,4 @@ class _MaybeCall(object):
             except IOError:
                 return lambda funct: None  # Empty function
             return function_call(tfs_file, *args, **kwargs)
+gs)
